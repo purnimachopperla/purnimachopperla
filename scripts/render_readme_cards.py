@@ -336,25 +336,25 @@ def tile(name, label, bg, on, accent_num, num, word, blurb, delay, pos, border=N
 def activity(data):
     h = 340
     monthly = data["monthly"][-12:]
-    best = max(monthly[:-1] or monthly, key=lambda m: m["total"])
-    top = max(best["total"], 1)
+    top = max((m["total"] for m in monthly), default=1)
+    top = max(top, 1)
     x0, x1, base, maxh, gap = 40, 600, 292, 140, 10
     bw = (x1 - x0 - gap * (len(monthly) - 1)) / len(monthly)
     bars = []
     for i, m in enumerate(monthly):
-        partial = i == len(monthly) - 1
-        is_best = m is best and m["total"] > 0
+        is_current = i == len(monthly) - 1
         bh = max(4, round(m["total"] / top * maxh))
         x = x0 + i * (bw + gap)
-        fill = ACCENT if is_best else (RULE_STRONG if partial else INK)
+        fill = ACCENT if is_current else INK
+        label_fill = ACCENT_DEEP if is_current else MUTED
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         bars.append(
             f'<rect class="g" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x:.1f}" y="{base - bh}" '
             f'width="{bw:.1f}" height="{bh}" rx="4" fill="{fill}"><title>{label}: {m["total"]:,}</title></rect>'
             f'<text class="f" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x + bw / 2:.1f}" y="{base + 22}" '
-            f'text-anchor="middle" font-family="{MONO}" font-size="11" fill="{MUTED}">{label}</text>'
+            f'text-anchor="middle" font-family="{MONO}" font-size="11" fill="{label_fill}">{label}</text>'
         )
-        if is_best:
+        if is_current:
             bars.append(
                 f'<text class="p" style="animation-delay:3.2s" x="{x + bw / 2:.1f}" y="{base - bh - 10}" '
                 f'text-anchor="middle" font-family="{MONO}" font-size="11" fill="{ACCENT_DEEP}">{m["total"]:,}</text>'
