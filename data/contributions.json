@@ -1,22 +1,22 @@
 {
   "username": "purnimachopperla",
-  "generated_at": "2026-11-30T19:04:51Z",
+  "generated_at": "2026-12-02T02:17:01Z",
   "range": {
     "start": "2025-11-30",
-    "end": "2026-11-30"
+    "end": "2026-12-02"
   },
-  "total_contributions": 19,
-  "active_days": 8,
-  "avg_per_active_day": 2.4,
+  "total_contributions": 20,
+  "active_days": 9,
+  "avg_per_active_day": 2.2,
   "current_streak": {
-    "length": 1,
-    "start": "2026-11-29",
-    "end": "2026-11-29"
+    "length": 0,
+    "start": null,
+    "end": null
   },
   "longest_streak": {
-    "length": 1,
-    "start": "2025-12-21",
-    "end": "2025-12-21"
+    "length": 2,
+    "start": "2026-11-29",
+    "end": "2026-11-30"
   },
   "best_day": {
     "date": "2025-12-21",
@@ -73,7 +73,11 @@
     },
     {
       "month": "2026-11",
-      "total": 4
+      "total": 5
+    },
+    {
+      "month": "2026-12",
+      "total": 0
     }
   ],
   "days": [
@@ -1904,6 +1908,16 @@
     },
     {
       "date": "2026-11-30",
+      "count": 1,
+      "level": 2
+    },
+    {
+      "date": "2026-12-01",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-12-02",
       "count": 0,
       "level": 0
     }
@@ -1912,7 +1926,7 @@
     "public_repos": 11,
     "total_solved": 1244,
     "leetcode_solved": 146,
-    "codechef_stars": "2\u2605",
+    "codechef_stars": "1\u2605",
     "gfg_solved": 221,
     "hackerrank_badges": 5,
     "repo_stars": {
